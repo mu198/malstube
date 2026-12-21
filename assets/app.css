@@ -1,0 +1,91 @@
+:root{--wand:#17494d;--tief:#0f3437;--papier:#fff;--tinte:#14282a;--hell:#f4faf9;--akzent:#ffc93c;--u:clamp(13px,1.85vmin,34px);color-scheme:light}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{background:var(--wand);color:var(--hell);font:600 calc(var(--u)*1.4)/1.2 "Segoe UI",Roboto,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
+#app{position:fixed;inset:0;padding:calc(var(--u)*.9)}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none;border-radius:calc(var(--u)*.9);padding:calc(var(--u)*.4)}
+button:active{filter:brightness(.88)}
+button:focus-visible{outline:4px solid var(--akzent);outline-offset:3px}
+svg{display:block}
+h1{font-size:calc(var(--u)*2.5);line-height:1.1;margin:0;font-weight:700}
+.kopf{display:flex;align-items:center;gap:calc(var(--u)*1.2);min-height:calc(var(--u)*5)}
+.kopf h1{flex:1}
+.knopf{background:var(--hell);color:var(--tinte);min-height:max(60px,calc(var(--u)*4.4));padding:0 calc(var(--u)*1.5);display:inline-flex;align-items:center;justify-content:center;gap:calc(var(--u)*.6)}
+.knopf svg{width:calc(var(--u)*2.2);height:calc(var(--u)*2.2);flex:none}
+.knopf.haupt{background:var(--akzent)}
+.knopf.leise{background:var(--tief);color:var(--hell)}
+.knopf:disabled{visibility:hidden}
+
+/* Auswahl: Startseite, Schreiben, Motive, Bilder */
+.seite{height:100%;display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.kacheln{flex:1;min-height:0;display:grid;gap:calc(var(--u)*1.1);grid-auto-rows:minmax(0,1fr)}
+.start{grid-template-columns:repeat(2,minmax(0,1fr))}
+.drei{grid-template-columns:repeat(3,minmax(0,1fr))}
+.motive{grid-template-columns:repeat(4,minmax(0,1fr))}
+.bilder{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+.kachel{display:flex;flex-direction:column;align-items:center;gap:calc(var(--u)*.6);padding:calc(var(--u)*1);color:var(--tinte);background:var(--hell);overflow:hidden}
+.kachel svg,.kachel img{flex:1;min-height:0;width:100%}
+.kachel img{object-fit:contain}
+.kachel b{font-size:calc(var(--u)*1.7);font-weight:700}
+.start .kachel b,.drei .kachel b{font-size:calc(var(--u)*2.3)}
+.rot{background:#ff8a70}.gelb{background:#ffd05a}.blau{background:#8fd0f5}.rosa{background:#f7b3cd}
+.leer{margin:auto;font-size:calc(var(--u)*1.8);text-align:center;max-width:26em}
+
+/* Arbeitsplatz */
+.arbeit{height:100%;display:grid;gap:calc(var(--u)*.9);grid-template:"farben tisch werkzeug" minmax(0,1fr)/calc(var(--u)*11.5) minmax(0,1fr) calc(var(--u)*11.5)}
+.farben{grid-area:farben;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:calc(var(--u)*.7)}
+.farbe{border:calc(var(--u)*.22) solid transparent;display:grid;place-items:center;padding:0}
+.farbe svg{width:55%;max-height:70%;opacity:0}
+.farbe[aria-pressed=true]{border-color:#fff;box-shadow:0 0 0 calc(var(--u)*.25) var(--tinte)}
+.farbe[aria-pressed=true] svg{opacity:1}
+.werkzeug{grid-area:werkzeug;display:grid;grid-auto-rows:minmax(0,1fr);gap:calc(var(--u)*.7)}
+.werkzeug button{background:var(--tief);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(var(--u)*.35);line-height:1.1}
+.werkzeug button[aria-pressed=true]{background:var(--hell);color:var(--tinte)}
+.werkzeug button.haupt{background:var(--akzent);color:var(--tinte)}
+.werkzeug svg{width:calc(var(--u)*3);height:calc(var(--u)*3)}
+.tisch{grid-area:tisch;position:relative;min-height:0}
+.blatt{position:absolute;background:var(--papier);box-shadow:0 calc(var(--u)*.3) calc(var(--u)*1.2) #0007;overflow:hidden;touch-action:none}
+.blatt>*{position:absolute;inset:0;width:100%;height:100%}
+.motiv .feld{fill:#fff;stroke:#1d2a2b;stroke-width:7;stroke-linejoin:round}
+.motiv .linie{fill:none;stroke:#1d2a2b;stroke-width:7;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.motiv .punkt{fill:#1d2a2b;pointer-events:none}
+
+/* Tastatur */
+.tippen{height:100%;display:grid;gap:calc(var(--u)*.8);grid-template:"tisch werkzeug" minmax(0,1fr) "tasten tasten" auto/minmax(0,1fr) calc(var(--u)*11.5)}
+.tasten{grid-area:tasten;display:grid;gap:calc(var(--u)*.45)}
+.tasten div{display:flex;gap:calc(var(--u)*.45)}
+.tasten button{flex:1 1 0;background:var(--hell);color:var(--tinte);height:max(46px,calc(var(--u)*5));font-size:calc(var(--u)*2.3);padding:0;border-radius:calc(var(--u)*.6)}
+.tasten .breit{flex-grow:1.7;font-size:calc(var(--u)*1.4);background:#bfd9da}
+.tasten .leertaste{flex-grow:6}
+.tasten .an{background:var(--akzent)}
+
+/* Fertiges Bild */
+.schau{flex:1;min-height:0;position:relative}
+.leiste{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);justify-content:center}
+.klein{display:flex;flex-wrap:wrap;gap:calc(var(--u)*.8);justify-content:center;align-items:center}
+.klein .knopf{min-height:max(48px,calc(var(--u)*3.2));font-size:calc(var(--u)*1.1)}
+.halten{position:relative;overflow:hidden}
+.halten::before{content:"";position:absolute;inset:0;background:#c8371f;transform:scaleX(0);transform-origin:left}
+.halten.haelt::before{transform:scaleX(1);transition:transform 3s linear}
+.halten span{position:relative}
+#hinweis{position:fixed;left:50%;bottom:calc(var(--u)*2);transform:translateX(-50%);background:var(--tinte);color:#fff;padding:calc(var(--u)*1) calc(var(--u)*1.6);border-radius:calc(var(--u)*.9);max-width:90vw;pointer-events:none}
+#hinweis:empty{display:none}
+
+@media(orientation:portrait){
+.start{grid-template-columns:minmax(0,1fr)}
+.drei{grid-template-columns:minmax(0,1fr)}
+.motive,.bilder{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bilder{grid-template-rows:repeat(3,minmax(0,1fr))}
+.arbeit{grid-template:"tisch" minmax(0,1fr) "farben" auto "werkzeug" auto/minmax(0,1fr)}
+.farben{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:max(48px,calc(var(--u)*4.6))}
+.werkzeug{grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:max(56px,calc(var(--u)*5))}
+.werkzeug button{flex-direction:row;gap:calc(var(--u)*.8)}
+.werkzeug svg{width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);flex:none}
+.werkzeug .haupt:last-child:nth-child(3n+1){grid-column:span 3}
+.werkzeug .haupt:nth-child(2){grid-column:span 2}
+.tippen{grid-template:"tisch" minmax(0,1fr) "werkzeug" auto "tasten" auto/minmax(0,1fr)}
+.tasten{gap:4px}.tasten div{gap:4px}
+.tasten button{font-size:calc(var(--u)*1.8)}.tasten .breit{font-size:calc(var(--u)*1)}
+}
+/* Handy: gleiche Bedienung, kleinere Schrift */
+@media(max-width:600px){h1{font-size:22px}.kachel b{font-size:16px}.start .kachel b,.drei .kachel b{font-size:24px}.kachel span,.werkzeug button{font-size:13px}.werkzeug button{gap:5px;padding:4px}.tasten .breit{font-size:11px}.kopf .knopf{padding:0 12px}}
